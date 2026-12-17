@@ -2,12 +2,16 @@ package xyz.rrtt217.HDRMod.core.interop;
 
 import com.mojang.blaze3d.platform.Window;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import com.sun.jna.Platform;
+import io.homo.superresolution.core.graphics.opengl.GlDevice;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.opengl.GL30;
 
+import org.lwjgl.opengl.GL33C;
 import xyz.rrtt217.HDRMod.HDRMod;
+import xyz.rrtt217.HDRMod.mixin.gl.GlDeviceAccessor;
 
 import static org.lwjgl.opengl.GL11.GL_TEXTURE_2D;
 
@@ -34,12 +38,11 @@ public abstract class GLInteropResourceManager {
 
             if (newTexture == 0) return originalFbo;
 
-            /*
-            if (currentGlFbo == 0) currentGlFbo = GlStateManager.glGenFramebuffers();
-            */
+
+            if (currentGlFbo == 0) currentGlFbo = GL33C.glGenFramebuffers();
 
             // Rebind Color Texture To FBO
-            bindFrameBufferTextures(currentGlFbo, newTexture, 0, 0, GL30.GL_FRAMEBUFFER, false);
+            ((GlDeviceAccessor)RenderSystem.getDevice()).getDirectStateAccess().bindFrameBufferTextures(currentGlFbo, newTexture, 0, 0, 0, GL30.GL_FRAMEBUFFER);
 
             // Validate FBO
             int status = GL30.glCheckFramebufferStatus(GL30.GL_FRAMEBUFFER);
@@ -49,25 +52,6 @@ public abstract class GLInteropResourceManager {
             currentGlTexture = newTexture;
         }
         return currentGlFbo;
-    }
-
-
-    static void bindFrameBufferTextures(int k, int l, int m, int n, int o, boolean useStencil) {
-        int i = o == 0 ? GL30.GL_DRAW_FRAMEBUFFER : o;
-        /*
-        int j = GlStateManager.getFrameBuffer(i);
-        GlStateManager._glBindFramebuffer(i, k);
-        GlStateManager._glFramebufferTexture2D(i, GL30.GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, l, n);
-        GlStateManager._glFramebufferTexture2D(i, GL30.GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, m, n);
-        if (useStencil) {
-            GlStateManager._glFramebufferTexture2D(i, GL30.GL_STENCIL_ATTACHMENT, GL_TEXTURE_2D, m, n);
-        } else {
-            GlStateManager._glFramebufferTexture2D(i, GL30.GL_STENCIL_ATTACHMENT, GL_TEXTURE_2D, 0, 0);
-        }
-        if (o == 0) {
-            GlStateManager._glBindFramebuffer(i, j);
-        }
-        */
     }
 
     public boolean shouldReplaceFbo(int originalFbo) {

@@ -25,8 +25,10 @@ package xyz.rrtt217.HDRMod.core.interop;
     THE SOFTWARE.
 */
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.opengl.GL33C;
 import windows.win32.foundation.WAIT_EVENT;
 import windows.win32.graphics.direct3d.D3D_DRIVER_TYPE;
 import windows.win32.graphics.direct3d.D3D_PRIMITIVE_TOPOLOGY;
@@ -38,6 +40,7 @@ import windows.win32.graphics.dxgi.common.DXGI_COLOR_SPACE_TYPE;
 import windows.win32.graphics.dxgi.common.DXGI_FORMAT;
 import windows.win32.graphics.dxgi.common.DXGI_SAMPLE_DESC;
 import windows.win32.system.com.IUnknown;
+import xyz.rrtt217.HDRMod.mixin.gl.GlDeviceAccessor;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.Linker;
@@ -332,22 +335,20 @@ public class InteropDXDevice implements AutoCloseable {
             var texture = makeResource(arena, ptr -> device.CreateTexture2D(textureDesc, NULL, ptr), ID3D11Texture2D::wrap);
             var textureView = makeResource(arena, ptr -> device.CreateShaderResourceView(asRaw(texture), NULL, ptr), ID3D11ShaderResourceView::wrap);
 
+            GlStateManager stateManager = ((GlDeviceAccessor)(RenderSystem.getDevice())).getStateManager();
             GlStateManager.clearGlErrors();
-            /*
-            int texId = GlStateManager._genTexture();
-            */
-//            if (debugName == null) {
-//                debugName = String.valueOf(texId);
-//            }
-//
-//            GlStateManager._bindTexture(texId);
-//            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
-//            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MIN_LOD, 0);
-//            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAX_LOD, 0);
-//
-//            int m = GlStateManager._getError();
-//            if (m != 0)
-//                throw new IllegalStateException("OpenGL error " + m);
+            int texId = stateManager._genTexture();
+            if (debugName == null) {
+                debugName = String.valueOf(texId);
+            }
+            stateManager._bindTexture(texId);
+            GL33C.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
+            GL33C.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_LOD, 0);
+            GL33C.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAX_LOD, 0);
+
+            int m = GL33C.glGetError();;
+            if (m != 0)
+                throw new IllegalStateException("OpenGL error " + m);
 
             texture.Release();
 

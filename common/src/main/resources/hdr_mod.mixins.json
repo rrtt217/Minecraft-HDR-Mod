@@ -18,6 +18,7 @@
     "features.PipelineCacheAccessor",
     "features.RenderPassLayoutAccessor",
     "features.RenderSystemAccessor",
+    "gl.GlDeviceAccessor",
     "gl.MixinGlBackend",
     "gl.MixinGlCommandEncoder",
     "gl.MixinGlStateManager",
