@@ -50,7 +50,7 @@ dependencies {
 
     implementation "maven.modrinth:ixeris:${ixeris_version}+${minecraft_version}-fabric"
     implementation "maven.modrinth:replaymod:26.3-2.6.28"
-    implementation "maven.modrinth:superresolution:26.3-${sr_version}+gl-fabric" // no 26.4 build yet, pinned to 26.3
+    implementation "maven.modrinth:superresolution:${minecraft_version}-${sr_version}+vk-fabric"
 
     implementation 'com.github.oshi:oshi-core-ffm:7.7.2'
     implementation 'com.github.oshi:oshi-common:7.7.2'
