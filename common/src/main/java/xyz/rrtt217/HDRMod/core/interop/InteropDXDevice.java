@@ -333,23 +333,25 @@ public class InteropDXDevice implements AutoCloseable {
             var textureView = makeResource(arena, ptr -> device.CreateShaderResourceView(asRaw(texture), NULL, ptr), ID3D11ShaderResourceView::wrap);
 
             GlStateManager.clearGlErrors();
+            /*
             int texId = GlStateManager._genTexture();
-            if (debugName == null) {
-                debugName = String.valueOf(texId);
-            }
-
-            GlStateManager._bindTexture(texId);
-            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
-            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MIN_LOD, 0);
-            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAX_LOD, 0);
-
-            int m = GlStateManager._getError();
-            if (m != 0)
-                throw new IllegalStateException("OpenGL error " + m);
+            */
+//            if (debugName == null) {
+//                debugName = String.valueOf(texId);
+//            }
+//
+//            GlStateManager._bindTexture(texId);
+//            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, 0);
+//            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MIN_LOD, 0);
+//            GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAX_LOD, 0);
+//
+//            int m = GlStateManager._getError();
+//            if (m != 0)
+//                throw new IllegalStateException("OpenGL error " + m);
 
             texture.Release();
 
-            return new SharedTexture(interopDeviceHandle, texId, asRaw(texture).address(), asRaw(textureView).address());
+            return new SharedTexture(interopDeviceHandle, 0, asRaw(texture).address(), asRaw(textureView).address());
         }
     }
 

@@ -15,9 +15,12 @@ import net.irisshaders.iris.api.v0.IrisApi;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import org.slf4j.LoggerFactory;
 import xyz.rrtt217.HDRMod.compat.sr.SRVulkanPresentationColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.core.api.HDRModApiImpl;
@@ -87,6 +90,8 @@ public final class HDRMod {
             0, // The default keycode
             HDRModCategory // The category translation key used to categorize in the Controls screen
     );
+
+    public static final ResourceKey<DebugScreenEntry> HDR_DEBUG = ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, Identifier.fromNamespaceAndPath("hdr_mod", "debug"));
 
     public static Minecraft minecraft;
 

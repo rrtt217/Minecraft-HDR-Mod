@@ -65,7 +65,7 @@ public class MixinOpenGlFrameCapturer {
         }
         return l;
     }
-
+    /*
     @Redirect(method = "captureFrame", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JLjava/lang/Runnable;I)V"))
     private void hdr_mod$copyTextureToBuffer(CommandEncoder instance, GpuTexture gpuTexture, GpuBuffer gpuBuffer, long l, Runnable runnable, int i){
         HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
@@ -76,6 +76,7 @@ public class MixinOpenGlFrameCapturer {
             instance.copyTextureToBuffer(gpuTexture, gpuBuffer, l, runnable, i);
         }
     }
+    */
 
     @ModifyArg(method = "captureFrame", at = @At(value = "INVOKE", target = "Lcom/replaymod/render/frame/OpenGlFrame;<init>(ILcom/replaymod/lib/de/johni0702/minecraft/gui/utils/lwjgl/ReadableDimension;ILjava/nio/ByteBuffer;)V"), index = 2)
     private int hdr_mod$modifyOpenGlFrameReturn(int bpp){

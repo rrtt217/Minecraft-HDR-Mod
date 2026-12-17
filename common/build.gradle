@@ -50,11 +50,12 @@ dependencies {
 
     implementation "maven.modrinth:ixeris:${ixeris_version}+${minecraft_version}-fabric"
     implementation "maven.modrinth:replaymod:26.3-2.6.28"
-    implementation "maven.modrinth:superresolution:${minecraft_version}-${sr_version}+gl-fabric"
+    implementation "maven.modrinth:superresolution:26.3-${sr_version}+gl-fabric" // no 26.4 build yet, pinned to 26.3
 
-    implementation 'com.github.oshi:oshi-core:6.9.3'
+    implementation 'com.github.oshi:oshi-core-ffm:7.7.2'
+    implementation 'com.github.oshi:oshi-common:7.7.2'
     implementation 'ar.com.hjg:pngj:2.1.0'
-    implementation "maven.modrinth:vitrail-shaders:${vitrail_version}+mc${minecraft_version}"
+    implementation "maven.modrinth:vitrail-shaders:${vitrail_version}+mc26.3" // no 26.4 build yet, pinned to 26.3
 
     compileOnly 'ca.weblite:java-objc-bridge:1.1'
 

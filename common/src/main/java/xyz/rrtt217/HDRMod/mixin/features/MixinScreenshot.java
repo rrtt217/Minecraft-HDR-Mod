@@ -8,13 +8,14 @@ import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import me.shedaniel.autoconfig.AutoConfig;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.renderer.BindGroupLayouts;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,7 +39,7 @@ public class MixinScreenshot {
     @Unique
     private static GpuTextureView hdr_mod$vanillaScreenshotFlipTextureView;
     @Unique
-    private static final RenderPipeline hdr_mod$vanillaScreenshotConvertRenderPipeline = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withLocation("pipeline/screenshot_convert").withVertexShader("core/screenquad").withFragmentShader("core/blit_screen").withBindGroupLayout(BindGroupLayouts.IN_SAMPLER).withPrimitiveTopology(PrimitiveTopology.TRIANGLES).withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.RGBA8_UNORM, 15)).build();;
+    private static final RenderPipeline hdr_mod$vanillaScreenshotConvertRenderPipeline = RenderPipeline.builder(new RenderPipeline.Snippet[0]).withLocation("pipeline/screenshot_convert").withVertexShader("core/screentriangle").withFragmentShader("core/blit_screen").withBindGroupLayout(BindGroupLayouts.IN_SAMPLER).withPrimitiveTopology(PrimitiveTopology.TRIANGLES).withColorTargetState(new ColorTargetState(Optional.empty(), 15)).build();;
     @Inject(method = "grab(Ljava/io/File;Ljava/lang/String;Lcom/mojang/blaze3d/pipeline/RenderTarget;ILjava/util/function/Consumer;)V", at = @At("HEAD"), cancellable = true)
     private static void onVanillaScreenshotCalled(File file, @Nullable String string, RenderTarget renderTarget, int i, Consumer<Component> consumer, CallbackInfo ci){
         HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
@@ -68,15 +69,15 @@ public class MixinScreenshot {
         hdr_mod$vanillaScreenshotFlipTexture = RenderSystem.getDevice().createTexture("vanilla screenshot format convert flip texture", GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_COPY_SRC | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_RENDER_ATTACHMENT, GpuFormat.RGBA8_UNORM, instance.width, instance.height, 1, 1);
         hdr_mod$vanillaScreenshotFlipTextureView = RenderSystem.getDevice().createTextureView(hdr_mod$vanillaScreenshotFlipTexture);
 
-        try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Format Convert", hdr_mod$vanillaScreenshotFlipTextureView, Optional.empty())) {
+        try (RenderPass renderPass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Format Convert", RenderPassLayouts.COLOR_ONLY ,hdr_mod$vanillaScreenshotFlipTextureView, Optional.empty())) {
             RenderSystem.bindDefaultUniforms(renderPass);
-            renderPass.setPipeline(RenderSystem.getCompiledPipeline(hdr_mod$vanillaScreenshotConvertRenderPipeline));
+            renderPass.setPipeline(RenderSystem.getCompiledPipeline(hdr_mod$vanillaScreenshotConvertRenderPipeline, renderPass.activeSubpass()));
             renderPass.setUniform("InSampler", instance.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST));
             renderPass.draw(3, 1, 0, 0);
             return hdr_mod$vanillaScreenshotFlipTexture;
         }
     }
-    @ModifyArg(method = "takeScreenshot(Lcom/mojang/blaze3d/pipeline/RenderTarget;ILjava/util/function/Consumer;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;copyTextureToBuffer(Lcom/mojang/renderpearl/api/textures/GpuTexture;Lcom/mojang/renderpearl/api/buffers/GpuBuffer;JLjava/lang/Runnable;I)V"), index = 3)
+    @ModifyArg(method = "takeScreenshot(Lcom/mojang/blaze3d/pipeline/RenderTarget;ILjava/util/function/Consumer;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/RenderSystem;queueFencedTask(Ljava/lang/Runnable;)V"), index = 0)
     private static Runnable hdr_mod$CloseTextureAfterScreenshot(Runnable callback){
         return () ->{
             callback.run();

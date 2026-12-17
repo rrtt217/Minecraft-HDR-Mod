@@ -115,7 +115,7 @@ public class SharedTexture implements AutoCloseable{
             dxTextureHandle = 0;
         }
         if (glTexture != 0) {
-            GlStateManager._deleteTexture(glTexture);
+            //GlStateManager._deleteTexture(glTexture);
             glTexture = 0;
         }
     }

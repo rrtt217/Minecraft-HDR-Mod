@@ -3,7 +3,7 @@ package xyz.rrtt217.HDRMod.mixin.compat.sr;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import com.mojang.renderpearl.backend.opengl.GlTexture;
+//import com.mojang.renderpearl.backend.opengl.GlTexture;
 import io.homo.superresolution.common.minecraft.GpuTextureAdapter;
 import io.homo.superresolution.common.presentation.capture.FrameResources;
 import io.homo.superresolution.core.graphics.impl.texture.ITexture;
@@ -29,6 +29,7 @@ public class MixinFrameResources {
     private GpuTextureView hudlessColorTextureView;
     private Constructor gpuTextureAdapterConstructor;
 
+    /*
 
     @ModifyArg(method = "copyFinalColor", at = @At(value = "INVOKE", target = "Lio/homo/superresolution/common/presentation/capture/FrameTextureResource;copyFrom(Lio/homo/superresolution/core/graphics/impl/texture/ITexture;Z)V"), index = 0)
     private ITexture hdr_mod$transformFinalColorTexture(ITexture texture) {
@@ -111,4 +112,5 @@ public class MixinFrameResources {
             return texture;
         }
     }
+     */
 }

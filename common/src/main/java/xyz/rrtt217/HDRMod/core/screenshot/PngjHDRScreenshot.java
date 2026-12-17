@@ -194,7 +194,9 @@ public class PngjHDRScreenshot {
         // Get the buffer.
         GpuBuffer gpuBuffer = RenderSystem.getDevice().createBuffer(() -> "HDR Mod Screenshot buffer", 9, (long) width * (long) height * 8L);
 
-        RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(gpuTexture, gpuBuffer, 0L, () -> {
+        RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(gpuTexture, gpuBuffer, 0L, 0);
+
+        RenderSystem.queueFencedTask(() -> {
             try (GpuBufferSlice.MappedView mappedView = gpuBuffer.map(true,false)) {
                 ShortBuffer shortBuffer = ShortBuffer.allocate( width * height * 4);
                 shortBuffer.put(mappedView.data().asShortBuffer());
@@ -205,7 +207,7 @@ public class PngjHDRScreenshot {
             }
             // Close the buffer.
             gpuBuffer.close();
-        }, 0);
+        });
     }
     private static File getScreenshotFile(File baseDirectory) {
         if(!baseDirectory.exists()) {

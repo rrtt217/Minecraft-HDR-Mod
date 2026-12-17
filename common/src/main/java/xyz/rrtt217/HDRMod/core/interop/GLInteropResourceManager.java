@@ -34,7 +34,9 @@ public abstract class GLInteropResourceManager {
 
             if (newTexture == 0) return originalFbo;
 
+            /*
             if (currentGlFbo == 0) currentGlFbo = GlStateManager.glGenFramebuffers();
+            */
 
             // Rebind Color Texture To FBO
             bindFrameBufferTextures(currentGlFbo, newTexture, 0, 0, GL30.GL_FRAMEBUFFER, false);
@@ -52,6 +54,7 @@ public abstract class GLInteropResourceManager {
 
     static void bindFrameBufferTextures(int k, int l, int m, int n, int o, boolean useStencil) {
         int i = o == 0 ? GL30.GL_DRAW_FRAMEBUFFER : o;
+        /*
         int j = GlStateManager.getFrameBuffer(i);
         GlStateManager._glBindFramebuffer(i, k);
         GlStateManager._glFramebufferTexture2D(i, GL30.GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, l, n);
@@ -64,6 +67,7 @@ public abstract class GLInteropResourceManager {
         if (o == 0) {
             GlStateManager._glBindFramebuffer(i, j);
         }
+        */
     }
 
     public boolean shouldReplaceFbo(int originalFbo) {
