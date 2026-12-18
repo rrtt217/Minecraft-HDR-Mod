@@ -17,6 +17,8 @@ import xyz.rrtt217.HDRMod.HDRMod;
 import xyz.rrtt217.HDRMod.api.color.Enums;
 import xyz.rrtt217.HDRMod.config.HDRModConfig;
 import xyz.rrtt217.HDRMod.core.color.ColorTransformRenderer;
+import xyz.rrtt217.HDRMod.mixin.gl.GlDeviceAccessor;
+import xyz.rrtt217.HDRMod.util.color.VulkanSDLColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.util.color.WaylandSDLColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.util.platform.mac.MacOpenGlEdr;
 
@@ -33,7 +35,6 @@ public class MixinGpuSurface {
     @Unique
     private boolean firstPresent = true;
 
-
     @ModifyArg(method = "blitFromTexture", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/api/GpuSurfaceBackend;blitFromTexture(Lcom/mojang/renderpearl/backend/api/CommandEncoderBackend;Lcom/mojang/renderpearl/api/textures/GpuTextureView;)V"), index = 1)
     private GpuTextureView hdr_mod$beforePresentationColorTransform(GpuTextureView textureView) {
         HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
@@ -42,7 +43,7 @@ public class MixinGpuSurface {
         // Upgrade to WaylandSDLColorManagementInfoProvider if we are on OpenGL.
         if(firstPresent) {
             GpuDevice device = RenderSystem.tryGetDevice();
-            if (Objects.equals(SDLVideo.SDL_GetCurrentVideoDriver(), "wayland") && device != null && device.getDeviceInfo().backendName().toLowerCase().contains("gl")) {
+            if (Objects.equals(SDLVideo.SDL_GetCurrentVideoDriver(), "wayland") && device != null && device.getDeviceInfo().backendName().toLowerCase().contains("gl") && !(colorManagementInfoProvider instanceof VulkanSDLColorManagementInfoProvider)) {
                 try {
                     long wlDisplayHandle = SDL_GetPointerProperty(SDL_GetWindowProperties(handle), SDL_PROP_WINDOW_WAYLAND_DISPLAY_POINTER, 0);
                     long wlSurfaceHandle = SDL_GetPointerProperty(SDL_GetWindowProperties(handle), SDL_PROP_WINDOW_WAYLAND_SURFACE_POINTER, 0);

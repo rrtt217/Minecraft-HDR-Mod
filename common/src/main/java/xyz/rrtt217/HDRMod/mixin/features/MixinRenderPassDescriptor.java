@@ -32,10 +32,14 @@ public class MixinRenderPassDescriptor {
 
     @Inject(method = "withAttachment(Lcom/mojang/renderpearl/api/commands/RenderPassDescriptor$Attachment;)V", at = @At(value = "INVOKE", target = "Ljava/lang/IllegalArgumentException;<init>(Ljava/lang/String;)V", ordinal = 0, shift = At.Shift.BEFORE), cancellable = true)
     private void redirectAttachment(RenderPassDescriptor.Attachment attachment, CallbackInfo ci, @Local(name = "attachmentIndex") int attachmentIndex) {
-        List<GpuFormat> formats = new ArrayList<>(this.layout.attachmentFormats());
-        formats.set(attachmentIndex, attachment.textureView().texture().getFormat());
-
-        ((RenderPassLayoutAccessor) (Object) this.layout).setAttachmentFormats(List.copyOf(formats));
+        if(!(this.layout.attachmentFormats() instanceof ArrayList<GpuFormat>)) {
+            List<GpuFormat> formats = new ArrayList<>(this.layout.attachmentFormats());
+            formats.set(attachmentIndex, attachment.textureView().texture().getFormat());
+            ((RenderPassLayoutAccessor) (Object) this.layout).setAttachmentFormats(List.copyOf(formats));
+        }
+        else{
+            this.layout.attachmentFormats().set(attachmentIndex, attachment.textureView().texture().getFormat());
+        }
         this.attachments.add(attachment);
         ci.cancel();
     }

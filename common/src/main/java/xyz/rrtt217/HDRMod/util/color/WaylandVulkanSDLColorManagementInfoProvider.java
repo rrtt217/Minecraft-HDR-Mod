@@ -17,6 +17,15 @@ public class WaylandVulkanSDLColorManagementInfoProvider extends VulkanSDLColorM
             LOGGER.warn(colorManagement.message());
         }
     }
+    public WaylandVulkanSDLColorManagementInfoProvider(WaylandColorManagement colorManagement, int bitsPerChannel, Enums.Primaries primaries, Enums.TransferFunction transferFunction) throws Throwable {
+        super(bitsPerChannel, primaries, transferFunction);
+        // Init color management
+        this.colorManagement = colorManagement;
+        int status = colorManagement.apply(transferFunction.getId(), primaries.getId());
+        if(status != 0){
+            LOGGER.warn(colorManagement.message());
+        }
+    }
 
     @Override
     public float getWindowSdrWhiteLevel(long handle) {
