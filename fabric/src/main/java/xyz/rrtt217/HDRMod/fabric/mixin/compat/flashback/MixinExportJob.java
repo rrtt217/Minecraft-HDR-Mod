@@ -20,7 +20,7 @@ public abstract class MixinExportJob {
                     target = "(IILcom/moulberry/flashback/exporting/ImageFrame$Format;Z)Lcom/moulberry/flashback/exporting/ImageFrame;"
             )
     )
-    private ImageFrame flashback$allocCustomTarget(
+    private ImageFrame hdr_mod$allocCustomTarget(
             int width, int height, ImageFrame.Format format, boolean zero, Operation<ImageFrame> original, @Local(name = "frames") ImageFrame[] frames
     ) {
         if (format != ImageFrame.Format.CUSTOM) {

@@ -37,7 +37,7 @@ public abstract class MixinImageFrame {
     }
 
     @Inject(method = "makeOpaque", at = @At("HEAD"), cancellable = true)
-    private void flashback$makeOpaqueCustom(CallbackInfo ci) {
+    private void hdr_mod$makeOpaqueCustom(CallbackInfo ci) {
         if (!this.hdr_mod$isRgba64Le()) {
             return;
         }
@@ -49,7 +49,7 @@ public abstract class MixinImageFrame {
     }
 
     @Inject(method = "toOpaqueRgbaU8NativeImage", at = @At("HEAD"), cancellable = true)
-    private void flashback$toThumbnailCustom(CallbackInfoReturnable<NativeImage> cir) {
+    private void hdr_mod$toThumbnailCustom(CallbackInfoReturnable<NativeImage> cir) {
         if (!this.hdr_mod$isRgba64Le()) {
             return;
         }
@@ -68,7 +68,7 @@ public abstract class MixinImageFrame {
     }
 
     @Inject(method = "copyRect", at = @At("HEAD"), cancellable = true)
-    private void flashback$copyRectCustom(
+    private void hdr_mod$copyRectCustom(
             ImageFrame target, int fromX, int fromY, int toX, int toY, int sizeX, int sizeY, CallbackInfo ci
     ) {
         if (!this.hdr_mod$isRgba64Le()) {
@@ -87,7 +87,7 @@ public abstract class MixinImageFrame {
     }
 
     @Inject(method = "copyPixel", at = @At("HEAD"), cancellable = true)
-    private void flashback$copyPixelCustom(
+    private void hdr_mod$copyPixelCustom(
             ImageFrame target, int fromX, int fromY, int toX, int toY, CallbackInfo ci
     ) {
         if (!this.hdr_mod$isRgba64Le()) {

@@ -38,6 +38,9 @@ public class MixinSaveableFrameBufferQueue {
             if(HDRMod.FlashbackColorTransformRenderer == null){
                 HDRMod.FlashbackColorTransformRenderer = new ColorTransformRenderer(this.flipBufferView, "flashback");
             }
+            if(flipBufferView != HDRMod.FlashbackColorTransformRenderer.getSrcTextureView()){
+                HDRMod.FlashbackColorTransformRenderer.setSrcTextureView(flipBufferView);
+            }
             HDRMod.FlashbackColorTransformRenderer.updateColorTransformUniforms(
                     config.replayUIBrightness,
                     0,
