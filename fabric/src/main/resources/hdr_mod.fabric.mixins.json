@@ -7,8 +7,17 @@
   ],
   "mixins": [
     "compat.axiom.MixinFramebufferUtils",
-    "compat.flashback.MixinFramebufferUtils"
+    "compat.flashback.MixinAsyncFFmpegVideoWriter",
+    "compat.flashback.MixinExportJob",
+    "compat.flashback.MixinFramebufferUtils",
+    "compat.flashback.MixinImageFrame",
+    "compat.flashback.MixinPixelFormatHelper",
+    "compat.flashback.MixinSaveableFramebuffer",
+    "compat.flashback.MixinSaveableFrameBufferQueue"
   ],
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
   "injectors": {
     "defaultRequire": 1
   }

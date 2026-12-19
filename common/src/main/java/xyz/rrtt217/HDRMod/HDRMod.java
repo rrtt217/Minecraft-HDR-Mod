@@ -44,6 +44,7 @@ public final class HDRMod {
     public static ColorTransformRenderer PresentationColorTransformRenderer;
     public static ColorTransformRenderer ScreenshotColorTransformRenderer;
     public static ColorTransformRenderer ReplayColorTransformRenderer;
+    public static ColorTransformRenderer FlashbackColorTransformRenderer;
 
     // Key Mapping.
     public static final KeyMapping.Category HDRModCategory = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("hdr_mod","main"));

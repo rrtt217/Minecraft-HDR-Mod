@@ -1,7 +1,6 @@
-# HDR Mod v3.3.0-alpha.1-26.4 Changelog
-## Features
-- Port to 26.4
-## Missing Features
-- Not yet compatible with Vanilla Vulkan DXGI Presentation
-- Not yet compatible with ReplayMod
-- OpenGL DXGI Presentation is untested and might be broken
+# HDR Mod v3.3.0-26.3 Changelog
+## New Features
+- Support for Flashback HDR video export
+    - Recommend to use AV1+libsvtav1 or AV1/HEVC with hardware acceleration for best quality and speed
+    - H.264 is not supported
+    - Need further testing
