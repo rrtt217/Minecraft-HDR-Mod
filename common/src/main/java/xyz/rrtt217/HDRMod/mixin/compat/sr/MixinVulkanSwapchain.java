@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import xyz.rrtt217.HDRMod.HDRMod;
 import xyz.rrtt217.HDRMod.api.color.Enums;
+import xyz.rrtt217.HDRMod.config.HDRModConfig;
 import xyz.rrtt217.HDRMod.util.color.VulkanSDLColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.util.color.WaylandSDLColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.util.color.WaylandVulkanSDLColorManagementInfoProvider;
@@ -59,7 +60,7 @@ public class MixinVulkanSwapchain {
     @ModifyExpressionValue(method = "chooseSurfaceFormat", at = @At("MIXINEXTRAS:EXPRESSION"))
     private boolean hdr_mod$changeRequiredColorSpace(boolean original, @Local(name = "candidate") VkSurfaceFormatKHR candidate) {
         hdr_mod$initColorManagementInfoProvider();
-        if (Objects.equals(SDLVideo.SDL_GetCurrentVideoDriver(), "wayland")) return  candidate.colorSpace() == VK_COLOR_SPACE_PASS_THROUGH_EXT;
+        if (Objects.equals(SDLVideo.SDL_GetCurrentVideoDriver(), "wayland")) return candidate.colorSpace() == VK_COLOR_SPACE_PASS_THROUGH_EXT;
         return candidate.colorSpace() == VK_COLOR_SPACE_HDR10_ST2084_EXT;
     }
 
@@ -76,6 +77,8 @@ public class MixinVulkanSwapchain {
         if(swapchain == 0) return;
         if(device.getVkDevice() == null) return;
         if (Objects.equals(SDLVideo.SDL_GetCurrentVideoDriver(), "wayland")) return;
+        HDRModConfig config = HDRMod.configHolder.getConfig();
+        if(!config.setHdrMetadata) return;
         try (MemoryStack stack = MemoryStack.stackPush()) {
             LongBuffer pSwapchains = stack.longs(swapchain);
             VkHdrMetadataEXT.Buffer pMetadata = VkHdrMetadataEXT.calloc(1, stack);

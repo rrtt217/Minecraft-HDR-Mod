@@ -87,13 +87,7 @@ public class HDRModConfig implements ConfigData {
     public boolean setHdrMetadata = true;
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.Category("advanced")
-    public boolean useNewGlDxInteropInGLFW = false;
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.Category("advanced")
     public boolean forceActivateGlDxInterop = false;
-    @ConfigEntry.Gui.Tooltip
-    @ConfigEntry.Category("advanced")
-    public boolean modifyDefaultColorTargetState = true;
 
     @ConfigEntry.Category("debug")
     public boolean debugRGBA8StackTrace = false;
