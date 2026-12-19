@@ -1,8 +1,8 @@
 package xyz.rrtt217.HDRMod.fabric.mixin.compat.flashback;
 
-import com.mojang.blaze3d.GpuFormat;
-import com.mojang.blaze3d.textures.GpuTexture;
-import com.mojang.blaze3d.textures.GpuTextureView;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.textures.GpuTexture;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.moulberry.flashback.exporting.SaveableFramebufferQueue;
 import me.shedaniel.autoconfig.AutoConfig;
 import org.spongepowered.asm.mixin.Final;
@@ -22,7 +22,7 @@ public class MixinSaveableFrameBufferQueue {
     @Shadow
     private GpuTextureView flipBufferView;
 
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/systems/GpuDevice;createTexture(Ljava/util/function/Supplier;ILcom/mojang/blaze3d/GpuFormat;IIII)Lcom/mojang/blaze3d/textures/GpuTexture;"), index = 2)
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuDevice;createTexture(Ljava/util/function/Supplier;ILcom/mojang/renderpearl/api/GpuFormat;IIII)Lcom/mojang/renderpearl/api/textures/GpuTexture;"), index = 2)
     private GpuFormat hdr_mod$modifyGpuFormat(GpuFormat format) {
         HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
         if(config.enableFlashbackHDRVideoExport){
@@ -31,7 +31,7 @@ public class MixinSaveableFrameBufferQueue {
         return format;
     }
 
-    @ModifyArg(method = "startDownload", at = @At(value = "INVOKE", target = "Lcom/moulberry/flashback/exporting/SaveableFramebuffer;startDownload(Lcom/mojang/blaze3d/textures/GpuTexture;)V"), index = 0)
+    @ModifyArg(method = "startDownload", at = @At(value = "INVOKE", target = "Lcom/moulberry/flashback/exporting/SaveableFramebuffer;startDownload(Lcom/mojang/renderpearl/api/textures/GpuTexture;)V"), index = 0)
     private GpuTexture hdr_mod$modifyGpuTexture(GpuTexture gpuTexture) {
         HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
         if(config.enableFlashbackHDRVideoExport){
