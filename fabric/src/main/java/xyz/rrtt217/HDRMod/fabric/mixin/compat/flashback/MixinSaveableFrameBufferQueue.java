@@ -22,13 +22,22 @@ public class MixinSaveableFrameBufferQueue {
     @Shadow
     private GpuTextureView flipBufferView;
 
-    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuDevice;createTexture(Ljava/util/function/Supplier;ILcom/mojang/renderpearl/api/GpuFormat;IIII)Lcom/mojang/renderpearl/api/textures/GpuTexture;"), index = 2)
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuDevice;createTexture(Ljava/util/function/Supplier;ILcom/mojang/renderpearl/api/GpuFormat;IIII)Lcom/mojang/renderpearl/api/textures/GpuTexture;", ordinal = 0), index = 2)
     private GpuFormat hdr_mod$modifyGpuFormat(GpuFormat format) {
         HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
         if(config.enableFlashbackHDRVideoExport){
             return GpuFormat.RGBA16_FLOAT;
         }
         return format;
+    }
+
+    @ModifyArg(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/device/GpuDevice;createTexture(Ljava/util/function/Supplier;ILcom/mojang/renderpearl/api/GpuFormat;IIII)Lcom/mojang/renderpearl/api/textures/GpuTexture;", ordinal = 0), index = 1)
+    private @GpuTexture.Usage int hdr_mod$modifyGpuFormatUsage(@GpuTexture.Usage int usage) {
+        HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
+        if(config.enableFlashbackHDRVideoExport){
+            return usage | GpuTexture.USAGE_TEXTURE_BINDING;
+        }
+        return usage;
     }
 
     @ModifyArg(method = "startDownload", at = @At(value = "INVOKE", target = "Lcom/moulberry/flashback/exporting/SaveableFramebuffer;startDownload(Lcom/mojang/renderpearl/api/textures/GpuTexture;)V"), index = 0)
