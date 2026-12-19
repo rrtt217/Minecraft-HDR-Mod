@@ -47,21 +47,20 @@ public class MixinSaveableFramebuffer {
         HDRModConfig config = AutoConfig.getConfigHolder(HDRModConfig.class).getConfig();
         if(config.enableFlashbackHDRVideoExport) {
             CommandEncoder commandEncoder = RenderSystem.getDevice().createCommandEncoder();
-            Runnable runnable = () -> {
-                try (GpuBufferSlice.MappedView mappedView = this.pbo.map(true, false)) {
-                    long size = 8L * this.width * this.height;
-                    long dst = MemoryUtil.nmemAlloc(size);
-                    MemoryUtil.memCopy(MemoryUtil.memAddress(mappedView.data()), dst, size);
-                    this.downloaded = new ImageFrame(
-                            dst, this.width, this.height, Math.toIntExact(size),
-                            avutil.AV_PIX_FMT_RGBA64LE, null
-                    );
-                }
-            };
-
             try {
                 fixDepthDownload = true;
-                commandEncoder.copyTextureToBuffer(gpuTexture, this.pbo, 0L, runnable, 0);
+                commandEncoder.copyTextureToBuffer(gpuTexture, this.pbo, 0L, 0);
+                RenderSystem.queueFencedTask(() -> {
+                    try (GpuBufferSlice.MappedView mappedView = this.pbo.map(true, false)) {
+                        long size = 8L * this.width * this.height;
+                        long dst = MemoryUtil.nmemAlloc(size);
+                        MemoryUtil.memCopy(MemoryUtil.memAddress(mappedView.data()), dst, size);
+                        this.downloaded = new ImageFrame(
+                            dst, this.width, this.height, Math.toIntExact(size),
+                            avutil.AV_PIX_FMT_RGBA64LE, null
+                        );
+                    }
+                });
             } finally {
                 fixDepthDownload = false;
             }
