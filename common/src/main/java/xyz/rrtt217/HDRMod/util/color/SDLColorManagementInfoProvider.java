@@ -15,7 +15,6 @@ public class SDLColorManagementInfoProvider extends ColorManagementInfoProvider{
     @Override
     public float getWindowSdrWhiteLevel(long handle) {
         if(Platform.isWindows()) return 80.0f * SDL_GetFloatProperty(SDL_GetWindowProperties(handle), SDL_PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT, 1.0f);
-        else if(Platform.isMac()) return 80.0f;
         else return 203.0f;
     }
 
