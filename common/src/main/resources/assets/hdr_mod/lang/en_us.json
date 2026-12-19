@@ -25,6 +25,7 @@
   "text.autoconfig.hdr_mod.option.behaviorOnVanillaF2.@Tooltip": "ONLY_VANILLA means only taking vanilla screenshot,\nBOTH means taking both vanilla and HDR screenshot,\nONLY_HDR means only taking HDR screenshot.",
 
   "text.autoconfig.hdr_mod.option.enableReplayHDRVideoExport": "Enable Replay Mod HDR Video Export",
+  "text.autoconfig.hdr_mod.option.enableFlashbackHDRVideoExport": "Enable Flashback HDR Video Export",
   "text.autoconfig.hdr_mod.option.replayRecommendedCommandline": "Replay Mod HDR Video Export Recommended Command Line",
   "text.autoconfig.hdr_mod.option.replayRecommendedCommandline.@Tooltip": "Changing the command line here have NO ACTUAL EFFECT, it's just convenient for copying.",
 

@@ -38,6 +38,8 @@
   "text.autoconfig.hdr_mod.option.behaviorOnVanillaF2.@Tooltip": "ONLY_VANILLA 表示只进行原版截图,BOTH 表示同时进行原版和HDR截图, ONLY_HDR 表示只进行HDR截图。",
 
   "text.autoconfig.hdr_mod.option.enableReplayHDRVideoExport": "启用Replay Mod HDR 视频导出",
+  "text.autoconfig.hdr_mod.option.enableFlashbackHDRVideoExport": "启用Flashback HDR 视频导出",
+
   "text.autoconfig.hdr_mod.option.replayRecommendedCommandline": "Replay Mod HDR 视频导出推荐命令行",
   "text.autoconfig.hdr_mod.option.replayRecommendedCommandline.@Tooltip": "更改这里的命令行没有任何实际作用，这个配置项只是方便用户进行复制而已。",
   "text.autoconfig.hdr_mod.option.replayUIBrightness": "Replay Mod 渲染时的游戏界面亮度",
