@@ -27,8 +27,6 @@ import xyz.rrtt217.HDRMod.core.api.HDRModApiImpl;
 import xyz.rrtt217.HDRMod.core.color.ColorTransformRenderer;
 import org.slf4j.Logger;
 import xyz.rrtt217.HDRMod.config.HDRModConfig;
-import xyz.rrtt217.HDRMod.core.interop.GLInteropResourceManager;
-import xyz.rrtt217.HDRMod.core.interop.StubGLInteropResourceManager;
 import xyz.rrtt217.HDRMod.util.color.ColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.util.color.SDLColorManagementInfoProvider;
 
@@ -103,8 +101,6 @@ public final class HDRMod {
 
     public static ColorManagementInfoProvider colorManagementInfoProvider;
 
-    public static GLInteropResourceManager glInteropResourceManager;
-
     public static void earlyInit() {
         if(configHolder == null) configHolder = AutoConfig.register(HDRModConfig.class, Toml4jConfigSerializer::new);
         if(apiImpl == null) apiImpl = new HDRModApiImpl();
@@ -120,7 +116,6 @@ public final class HDRMod {
         if(colorManagementInfoProvider == null) {
             colorManagementInfoProvider = new SDLColorManagementInfoProvider();
         }
-        glInteropResourceManager = new StubGLInteropResourceManager();
 
         if(apiImpl == null) apiImpl = new HDRModApiImpl();
         apiImpl.previousEnableHDR = config.enableHDR;
