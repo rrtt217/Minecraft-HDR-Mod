@@ -8,6 +8,7 @@
     "debug.MixinDebugScreenEntries",
     "debug.MixinRenderTarget",
     "features.BossHealthOverlayAccessor",
+    "features.FrontendGpuDeviceAccessor",
     "features.MixinGpuSurface",
     "features.MixinMinecraft",
     "features.MixinRenderPassDescriptor",
@@ -29,7 +30,8 @@
     "upgrade.MixinPostChain",
     "vk.MixinVulkanFeatureSets",
     "vk.MixinVulkanGpuSurface",
-    "vk.MixinVulkanInstance"
+    "vk.MixinVulkanInstance",
+    "vk.MixinD3D12GpuSurface"
   ],
   "mixins": [
     "compat.iris.MixinIrisExclusiveUniforms",

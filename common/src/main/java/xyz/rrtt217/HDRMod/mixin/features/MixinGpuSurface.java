@@ -17,7 +17,6 @@ import xyz.rrtt217.HDRMod.HDRMod;
 import xyz.rrtt217.HDRMod.api.color.Enums;
 import xyz.rrtt217.HDRMod.config.HDRModConfig;
 import xyz.rrtt217.HDRMod.core.color.ColorTransformRenderer;
-import xyz.rrtt217.HDRMod.mixin.gl.GlDeviceAccessor;
 import xyz.rrtt217.HDRMod.util.color.VulkanSDLColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.util.color.WaylandSDLColorManagementInfoProvider;
 import xyz.rrtt217.HDRMod.util.platform.mac.MacOpenGlEdr;

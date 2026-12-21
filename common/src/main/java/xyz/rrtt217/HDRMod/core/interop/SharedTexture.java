@@ -1,10 +1,13 @@
 package xyz.rrtt217.HDRMod.core.interop;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.backend.opengl.GlStateManager;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.windows.WindowsUtil;
 import windows.win32.graphics.direct3d11.ID3D11ShaderResourceView;
 import windows.win32.graphics.direct3d11.ID3D11Texture2D;
+import xyz.rrtt217.HDRMod.mixin.features.FrontendGpuDeviceAccessor;
+import xyz.rrtt217.HDRMod.mixin.gl.GlDeviceAccessor;
 
 import java.lang.foreign.MemorySegment;
 import java.nio.IntBuffer;
@@ -29,6 +32,7 @@ public class SharedTexture implements AutoCloseable{
         this.dxTextureHandle = dxTextureHandle;
         this.dxTextureViewHandle = dxTextureViewHandle;
         register();
+        lock();
     }
 
     void lock(){
@@ -115,7 +119,8 @@ public class SharedTexture implements AutoCloseable{
             dxTextureHandle = 0;
         }
         if (glTexture != 0) {
-            //GlStateManager._deleteTexture(glTexture);
+            GlStateManager stateManager = ((GlDeviceAccessor)((FrontendGpuDeviceAccessor) RenderSystem.getDevice()).getBackend()).getStateManager();
+            stateManager._deleteTexture(glTexture);
             glTexture = 0;
         }
     }

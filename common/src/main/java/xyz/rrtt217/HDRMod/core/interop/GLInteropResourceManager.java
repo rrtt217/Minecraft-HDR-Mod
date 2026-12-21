@@ -11,6 +11,7 @@ import org.lwjgl.opengl.GL30;
 
 import org.lwjgl.opengl.GL33C;
 import xyz.rrtt217.HDRMod.HDRMod;
+import xyz.rrtt217.HDRMod.mixin.features.FrontendGpuDeviceAccessor;
 import xyz.rrtt217.HDRMod.mixin.gl.GlDeviceAccessor;
 
 import static org.lwjgl.opengl.GL11.GL_TEXTURE_2D;
@@ -42,7 +43,7 @@ public abstract class GLInteropResourceManager {
             if (currentGlFbo == 0) currentGlFbo = GL33C.glGenFramebuffers();
 
             // Rebind Color Texture To FBO
-            ((GlDeviceAccessor)RenderSystem.getDevice()).getDirectStateAccess().bindFrameBufferTextures(currentGlFbo, newTexture, 0, 0, 0, GL30.GL_FRAMEBUFFER);
+            ((GlDeviceAccessor)((FrontendGpuDeviceAccessor)RenderSystem.getDevice()).getBackend()).getDirectStateAccess().bindFrameBufferTextures(currentGlFbo, newTexture, 0, 0, 0, GL30.GL_FRAMEBUFFER);
 
             // Validate FBO
             int status = GL30.glCheckFramebufferStatus(GL30.GL_FRAMEBUFFER);

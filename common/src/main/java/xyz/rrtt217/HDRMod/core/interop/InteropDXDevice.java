@@ -40,6 +40,7 @@ import windows.win32.graphics.dxgi.common.DXGI_COLOR_SPACE_TYPE;
 import windows.win32.graphics.dxgi.common.DXGI_FORMAT;
 import windows.win32.graphics.dxgi.common.DXGI_SAMPLE_DESC;
 import windows.win32.system.com.IUnknown;
+import xyz.rrtt217.HDRMod.mixin.features.FrontendGpuDeviceAccessor;
 import xyz.rrtt217.HDRMod.mixin.gl.GlDeviceAccessor;
 
 import java.lang.foreign.Arena;
@@ -335,7 +336,7 @@ public class InteropDXDevice implements AutoCloseable {
             var texture = makeResource(arena, ptr -> device.CreateTexture2D(textureDesc, NULL, ptr), ID3D11Texture2D::wrap);
             var textureView = makeResource(arena, ptr -> device.CreateShaderResourceView(asRaw(texture), NULL, ptr), ID3D11ShaderResourceView::wrap);
 
-            GlStateManager stateManager = ((GlDeviceAccessor)(RenderSystem.getDevice())).getStateManager();
+            GlStateManager stateManager = ((GlDeviceAccessor)((FrontendGpuDeviceAccessor)RenderSystem.getDevice()).getBackend()).getStateManager();
             GlStateManager.clearGlErrors();
             int texId = stateManager._genTexture();
             if (debugName == null) {
@@ -352,7 +353,7 @@ public class InteropDXDevice implements AutoCloseable {
 
             texture.Release();
 
-            return new SharedTexture(interopDeviceHandle, 0, asRaw(texture).address(), asRaw(textureView).address());
+            return new SharedTexture(interopDeviceHandle, texId, asRaw(texture).address(), asRaw(textureView).address());
         }
     }
 

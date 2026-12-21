@@ -18,6 +18,7 @@ public class NewGLInteropResourceManager extends GLInteropResourceManager {
     private InteropDXDevice dxDevice;
     private long interopDeviceHandle;
     private SharedTexture glTexture;
+    private int swapInterval = -1;
 
     @Override
     void lazyResourceInit(Window window) {
@@ -30,6 +31,7 @@ public class NewGLInteropResourceManager extends GLInteropResourceManager {
             interopDeviceHandle = check(wglDXOpenDeviceNV(asRaw(dxDevice.device).address()));
             glTexture = dxDevice.createSharedTexture(null, D3D11_BIND_FLAG.D3D11_BIND_RENDER_TARGET | D3D11_BIND_FLAG.D3D11_BIND_SHADER_RESOURCE, window.getWidth(), window.getHeight(), interopDeviceHandle);
             dxDevice.makeCurrent();
+            if(swapInterval != -1) setSwapInterval(swapInterval);
         }
     }
 
@@ -64,6 +66,7 @@ public class NewGLInteropResourceManager extends GLInteropResourceManager {
     @Override
     public boolean presentSwapchain() {
         if (glTexture == null) return false;
+        if (dxDevice == null) return false;
         dxDevice.waitForSwapChainSignal();
         dxDevice.blitSharedTextureToSwapChain(glTexture);
         dxDevice.swapChainPresent();
@@ -72,7 +75,8 @@ public class NewGLInteropResourceManager extends GLInteropResourceManager {
 
     @Override
     public boolean setSwapInterval(int swapInterval) {
-        dxDevice.setSyncInterval(swapInterval);
+        if(dxDevice != null) dxDevice.setSyncInterval(swapInterval);
+        this.swapInterval = swapInterval;
         return true;
     }
 
