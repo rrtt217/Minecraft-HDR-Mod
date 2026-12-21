@@ -1,8 +1,5 @@
-# HDR Mod v3.3.0-beta1-26.4 Changelog
-## New Features
-- Support for Flashback HDR video export
-    - Recommend to use AV1+libsvtav1 or AV1/HEVC with hardware acceleration for best quality and speed
-    - H.264 is not supported
-    - Need further testing
+# HDR Mod v3.3.0-beta2-26.4 Changelog
 ## Fixes
-- Refine Super Resolution support
+- Fixed GL-DX interop based DXGI presentation by rewriting it with GpuSurface abstraction
+- Wired HDR into Vanilla Vulkan DXGI presentation and fixed MC-312375
+- Fixed missing translation entry for Flashback HDR Video Export settings
