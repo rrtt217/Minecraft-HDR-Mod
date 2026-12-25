@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import java.util.List;
 
-@Mixin(RenderPassLayout.class) // 替换为实际的 layout 类型
+@Mixin(RenderPassLayout.class)
 public interface RenderPassLayoutAccessor {
     @Accessor("attachmentFormats")
     @Mutable
