@@ -1,5 +1,6 @@
 package xyz.rrtt217.HDRMod.mixin.vk;
 
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.renderpearl.api.device.BackendCreationException;
 import com.mojang.renderpearl.backend.vulkan.VulkanInstance;
 import org.spongepowered.asm.mixin.Final;
@@ -18,12 +19,9 @@ import static xyz.rrtt217.HDRMod.HDRMod.LOGGER;
 @Mixin(VulkanInstance.class)
 public class MixinVulkanInstance {
     @Shadow @Final private final Set<String> enabledExtensions = new HashSet<>();
-    @Shadow private Set<String> getSupportedInstanceExtensions() throws BackendCreationException {
-        throw new UnsupportedOperationException("Implemented via mixin");
-    }
-    @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/vulkan/VulkanDebug;create(IZLjava/util/Set;Ljava/util/Set;)Lcom/mojang/renderpearl/backend/vulkan/VulkanDebug;", ordinal = 0))
-    private void hdr_mod$addSwapchainColorspaceExtension(CallbackInfo ci) throws BackendCreationException {
-        if(this.getSupportedInstanceExtensions().contains(VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME)){
+    @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lorg/lwjgl/sdl/SDLVulkan;SDL_Vulkan_GetInstanceExtensions()Lorg/lwjgl/PointerBuffer;"))
+    private void hdr_mod$addSwapchainColorspaceExtension(CallbackInfo ci, @Local(name = "availableExtensions") Set<String> availableExtensions) throws BackendCreationException {
+        if(availableExtensions.contains(VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME)){
             this.enabledExtensions.add(VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME);
         }
         else{
