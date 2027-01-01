@@ -45,12 +45,12 @@ dependencies {
     //implementation "dev.architectury:architectury:$rootProject.architectury_api_version"
 
     implementation "maven.modrinth:iris:${iris_version}-fabric"
-    implementation "maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-fabric"
+    implementation "maven.modrinth:sodium:mc26.4-${sodium_version}-fabric"
     implementation "maven.modrinth:imblocker-original:${imblocker_version}-fabric,${minecraft_version}"
 
-    implementation "maven.modrinth:ixeris:${ixeris_version}+${minecraft_version}-fabric"
+    implementation "maven.modrinth:ixeris:${ixeris_version}+26.4-fabric"
     implementation "maven.modrinth:replaymod:26.3-2.6.28"
-    implementation "maven.modrinth:superresolution:${minecraft_version}-${sr_version}+vk-fabric"
+    implementation "maven.modrinth:superresolution:26.4-${sr_version}+vk-fabric"
 
     implementation 'com.github.oshi:oshi-core-ffm:7.7.2'
     implementation 'com.github.oshi:oshi-common:7.7.2'

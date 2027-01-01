@@ -63,10 +63,10 @@ dependencies {
     implementation "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_api_version}"
     implementation "maven.modrinth:modmenu:${mod_menu_version}"
     localRuntime "maven.modrinth:iris:${iris_version}-fabric"
-    implementation "maven.modrinth:sodium:mc${minecraft_version}-${sodium_version}-fabric"
+    implementation "maven.modrinth:sodium:mc26.4-${sodium_version}-fabric"
     compileOnly "maven.modrinth:replaymod:26.3-2.6.28"
     compileOnly "maven.modrinth:imblocker-original:${imblocker_version}-fabric,${minecraft_version}"
-    implementation "maven.modrinth:ixeris:${ixeris_version}+${minecraft_version}-fabric"
+    implementation "maven.modrinth:ixeris:${ixeris_version}+26.4-fabric"
     // Axiom refuse to start with modImplementation. Just use modCompileOnly, download one from modrinth and put it in run/mods.
     compileOnly "maven.modrinth:axiom:${axiom_version}-fabric,${minecraft_version}"
     implementation "maven.modrinth:flashback:${flashback_version}-fabric,${minecraft_version}"
@@ -95,7 +95,7 @@ dependencies {
     //modLocalRuntime "maven.modrinth:spark:1.10.156-fabric"
     //modLocalRuntime "maven.modrinth:fabric-permissions-api:0.6.1"
     //localRuntime "maven.modrinth:lambdynamiclights:4.10.2+26.1.2"
-    //localRuntime "maven.modrinth:superresolution:${minecraft_version}-${sr_version}+vk-fabric"
+    //localRuntime "maven.modrinth:superresolution:26.4-${sr_version}+vk-fabric"
 
     common(project(path: ":common")) { transitive false }
     common project(':vendor:wayland-lite')
